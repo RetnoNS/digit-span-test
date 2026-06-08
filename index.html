@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Digit Span Test</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- INSTRUCTION -->
+  <div id="instruction">
+
+    <h1>Digit Span Test</h1>
+
+    <p>
+      Tes ini digunakan untuk mengukur kemampuan memori jangka pendek.
+    </p>
+
+    <button onclick="startTest()">
+      Mulai Test
+    </button>
+
+  </div>
+
+  <!-- TAMBAHKAN INI DI BAWAH DIV instruction -->
+
+<!-- FORWARD INTRO -->
+<div id="forwardIntro" class="hidden">
+
+  <h1>FORWARD DIGIT SPAN</h1>
+
+  <p>
+    Pada test ini,
+    anda diminta untuk mengingat
+    dan menuliskan kembali angka dengan urutan
+    yang sama seperti yang ditampilkan.
+  </p>
+
+  <button onclick="startForwardTest()">
+    Mulai Forward Test
+  </button>
+
+</div>
+
+<!-- BACKWARD INTRO -->
+<div id="backwardIntro" class="hidden">
+
+  <h1>BACKWARD DIGIT SPAN</h1>
+
+  <p>
+    Pada test ini, anda harus mengingat
+    angka lalu menuliskannya kembali dalam
+    urutan terbalik.
+  </p>
+
+  <p>
+    Contoh:
+  </p>
+
+  <h2>
+    3 7 2
+  </h2>
+
+  <p>
+    Jawaban benar:
+    <b>273</b>
+  </p>
+
+  <hr>
+
+
+  <button onclick="startBackwardTest()">
+    Mulai Backward Test
+  </button>
+
+</div>
+
+  <!-- TEST -->
+  <div id="test" class="hidden">
+
+    <h2 id="mode"></h2>
+
+    <h3 id="level"></h3>
+
+    <p id="trialInfo" class="info"></p>
+
+    <p id="timer" class="info"></p>
+
+    <p id="note" class="info"></p>
+
+    <div id="warning" class="warning"></div>
+
+    <div id="digit" class="digit"></div>
+
+    <div id="inputArea" class="hidden">
+
+      <input
+          type="text"
+          id="answer"
+          placeholder="Masukkan jawaban"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+      />
+
+      <br>
+
+      <button onclick="submitAnswer()">
+        Submit
+      </button>
+
+    </div>
+
+    <div id="feedback" class="feedback"></div>
+
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="hidden">
+
+    <h1>Hasil Test</h1>
+
+    <div class="result-box">
+      <h3 id="forwardResult"></h3>
+    </div>
+
+    <div class="result-box">
+      <h3 id="backwardResult"></h3>
+    </div>
+
+    <div class="result-box">
+      <h3 id="totalResult"></h3>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
